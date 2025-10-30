@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EvoTrack Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>EvoTrack</h1>
+
+      <div class="controls">
+        <input id="repoUrl" placeholder="https://github.com/owner/repo.git" />
+        <button id="extractBtn">Extract</button>
+      </div>
+
+      <div class="metrics">
+        <div class="card">
+          <div class="card-label">Total Commits</div>
+          <div class="card-value" id="totalCommits">-</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Contributors</div>
+          <div class="card-value" id="totalDevs">-</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Files Changed</div>
+          <div class="card-value" id="totalFiles">-</div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart">
+          <h3>Developer Activity</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>Commits Over Time</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart">
+          <h3>Bug Trends</h3>
+          <canvas id="bugChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>File Evolution</h3>
+          <canvas id="fileChart"></canvas>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <h3>Recent Commits</h3>
+        <table id="commitsTable">
+          <thead>
+            <tr>
+              <th>Hash</th>
+              <th>Author</th>
+              <th>Date</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
